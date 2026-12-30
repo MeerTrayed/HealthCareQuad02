@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./client"
+}
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+model Event {
+  id     Int      @id @default(autoincrement())
+  userId String
+  action String
+  target String
+  at     DateTime @default(now())
+}

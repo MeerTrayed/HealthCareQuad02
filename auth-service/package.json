@@ -1,0 +1,4 @@
+{ "name": "auth-service", "type": "module",
+  "scripts": { "keys": "node scripts/keys.js", "role": "node --env-file=.env scripts/role.js", "db": "prisma db push", "dev": "node --env-file=.env --watch src/server.js" },
+  "dependencies": { "@prisma/client": "^6", "bcryptjs": "^2.4.3", "cookie-parser": "^1.4.7", "express": "^5", "express-rate-limit": "^7", "helmet": "^8", "jsonwebtoken": "^9", "zod": "^3" },
+  "devDependencies": { "prisma": "^6" } }

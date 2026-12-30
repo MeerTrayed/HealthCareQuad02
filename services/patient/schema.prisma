@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./client"
+}
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+model Record {
+  userId    String @id
+  phone     String
+  dob       String
+  bloodType String
+  allergies String @db.Text
+}

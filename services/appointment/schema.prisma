@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./client"
+}
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+model Appointment {
+  id          String @id @default(uuid())
+  patientId   String
+  patientName String
+  doctorId    String
+  doctorName  String
+  date        String
+  hour        Int
+  @@unique([doctorId, date, hour])
+}
