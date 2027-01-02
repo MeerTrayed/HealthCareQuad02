@@ -5,7 +5,7 @@ import Dashboard from './Dashboard.jsx';
 
 async function api(path, body, method = body ? 'POST' : 'GET') {
   const res = await fetch('/api/auth/' + path, { method,
-    headers: body && { 'Content-Type': 'application/json' },
+    headers: { ...(body && { 'Content-Type': 'application/json' }), 'X-CSRF-Token': document.cookie.match(/(?:^|; )csrf=([^;]+)/)?.[1] ?? '' },
     body: body && JSON.stringify(body) });
   const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'Cannot reach the server.');
@@ -36,18 +36,22 @@ function App() {
   }
 
   if (user) return (
-    <main>
+    <main className={`card ${user.role.toLowerCase()}`}>
+      <div className="pane">
       <h1>Welcome, {user.name}</h1>
       <p>You are signed in as {user.role.toLowerCase()}.</p>
-      <button onClick={logout}>Log out</button>
+      <button className="logout" onClick={logout}>Log out</button>
       <Dashboard user={user} />
       <p role="status">{note}</p>
+      </div>
+      <div className="photo" aria-hidden="true" />
     </main>
   );
 
   const register = mode === 'register';
   return (
-    <main>
+    <main className="card">
+      <div className="pane">
       <h1>{register ? 'Create your patient account' : 'Log in to your clinic'}</h1>
       <form key={mode} onSubmit={submit}>
         {register && <label>Full name<input name="name" required minLength="2" autoComplete="name" /></label>}
@@ -61,6 +65,8 @@ function App() {
       <button className="link" onClick={() => { setMode(register ? 'login' : 'register'); setNote(''); }}>
         {register ? 'I already have an account' : 'Create a patient account'}
       </button>
+      </div>
+      <div className="photo" aria-hidden="true" />
     </main>
   );
 }
